@@ -19,6 +19,30 @@ O presente projeto tem como finalidade analisar e documentar vulnerabilidades re
 
 ## 💻 Ambiente de laboratório
 
+### Infraestrutura
+Para a realização do projeto, foi utilizado o software de virtualização Oracle VirtualBox, no qual foram instaladas duas máquinas virtuais: o Kali Linux e o Metasploitable 2.
+
+O Kali Linux foi utilizado como ambiente de auditoria e realização dos testes de segurança. Já o Metasploitable 2 é um sistema desenvolvido com vulnerabilidades intencionais, destinado à prática de testes de segurança em ambientes controlados.
+
+A modalidade de rede configurada foi a Host-only (Rede exclusiva de hospedeiro), permitindo a comunicação entre as máquinas virtuais e o computador hospedeiro, sem acesso direto à rede externa por esse adaptador.
+
+> [!TIP]
+> Recomenda-se a criação de snapshots antes da realização
+> dos testes, permitindo restaurar o estado anterior das
+> máquinas virtuais caso seja necessário.
+
+### Máquinas virtuais
+
+![Máquinas virtuais no VirtualBox](images/mv.png)
+
+### Configuração de rede — Kali Linux
+
+![Configuração de rede Kali Linux](images/kali.png)
+
+### Configuração de rede — Metasploitable 2
+
+![Configuração de rede Metasploitable](images/ms.png)
+
 ## 🛠️ Ferramentas utilizadas
 
 ## 📚 Fundamentação teórica
