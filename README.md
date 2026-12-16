@@ -1,12 +1,13 @@
 # 🔐 Laboratório de Cibersegurança — Força Bruta e Autenticação
 
 ## 📌 Introdução
+
 Entre as principais ameaças relacionadas aos mecanismos de autenticação, destacam-se os ataques de força bruta e outras técnicas de comprometimento de credenciais, que exploram vulnerabilidades como a utilização de senhas fracas, previsíveis ou reutilizadas.
 
 O estudo dessas técnicas em ambientes controlados é fundamental para compreender os riscos associados aos mecanismos de autenticação, identificar vulnerabilidades e desenvolver medidas de prevenção que contribuam para a proteção dos sistemas e das informações.
 
-## 🎯 Objetivos
-### Objetivo geral
+## 🎯 Objetivo
+
 O projeto tem como finalidade analisar e documentar vulnerabilidades relacionadas aos mecanismos de autenticação e às técnicas de força bruta. Foram realizadas simulações em ambiente controlado, a fim de desenvolver conhecimentos tanto em segurança ofensiva quanto defensiva.
 
 
@@ -71,8 +72,6 @@ A análise permitiu identificar serviços relacionados à transferência de arqu
 
 ### 2. Autenticação FTP
 
-O FTP é um protocolo de comunicação utilizado para transferência de arquivos entre computadores conectados a uma rede.
-
 O objetivo deste cenário foi compreender os riscos associados à utilização de credenciais fracas e senhas padrão em serviços de transferência de arquivos.
 
 #### 2.1 Auditoria de autenticação
@@ -114,8 +113,6 @@ Entre os possíveis impactos, destacam-se:
 ---
 
 ### 3. Autenticação Web — DVWA
-
-O DVWA é uma aplicação web desenvolvida com vulnerabilidades intencionais para o aprendizado de segurança da informação.
 
 O objetivo deste cenário foi compreender o funcionamento dos mecanismos de autenticação em aplicações web e interpretar os resultados apresentados pelas ferramentas de auditoria.
 
@@ -166,8 +163,6 @@ As dificuldades encontradas durante a atividade contribuíram para o desenvolvim
 
 ### 4. Autenticação SMB e Password Spraying
 
-O SMB (Server Message Block) é um protocolo de comunicação utilizado para compartilhamento de arquivos, impressoras e outros recursos em rede.
-
 O objetivo deste cenário foi compreender os riscos relacionados à exposição de informações de usuários e à utilização de credenciais previsíveis em ambientes corporativos.
 
 #### 4.1 Enumeração de informações
@@ -187,8 +182,6 @@ A análise permitiu observar informações relacionadas aos seguintes elementos:
 
 #### 4.2 Password Spraying
 
-O Password Spraying é uma técnica de ataque à autenticação caracterizada pela utilização de uma mesma senha, ou de um conjunto reduzido de senhas, em diferentes contas de usuários.
-
 O estudo dessa técnica permitiu compreender os riscos associados à utilização de senhas comuns em ambientes com múltiplos usuários.
 
 #### 4.3 Análise dos resultados
@@ -204,9 +197,16 @@ Entre os possíveis riscos associados a esse cenário, destacam-se:
 - Acesso indevido a recursos compartilhados.
 - Exposição de documentos corporativos.
 
-> [!WARNING]
-> O gerenciamento inadequado de permissões e credenciais pode comprometer a segurança dos recursos compartilhados em rede.
-
 ---
 
 ## 📝 Conclusão
+
+O desenvolvimento deste projeto possibilitou a aplicação prática dos conhecimentos adquiridos durante o curso, proporcionando uma compreensão mais ampla sobre as vulnerabilidades relacionadas aos mecanismos de autenticação e aos riscos associados à utilização de credenciais fracas e previsíveis.
+
+Por meio de um ambiente virtualizado e controlado, foi possível estudar diferentes cenários envolvendo os serviços FTP, HTTP e SMB, além de compreender a finalidade de ferramentas como Nmap, Medusa e Enum4linux.
+
+Durante a realização das atividades, foram encontradas dificuldades relacionadas à interpretação de respostas HTTP, à configuração das ferramentas e à identificação de possíveis falsos positivos. Esses desafios contribuíram para o desenvolvimento do raciocínio analítico, da capacidade de resolução de problemas e da interpretação crítica dos resultados obtidos.
+
+Os estudos também evidenciaram a importância da implementação de políticas de senhas seguras, autenticação multifator, monitoramento de acessos e gerenciamento adequado de permissões.
+
+Por fim, a experiência contribuiu para o desenvolvimento das minhas habilidades em segurança ofensiva e defensiva, reforçando a importância da prática ética, da documentação técnica e do aprendizado contínuo na área de cibersegurança.
