@@ -48,15 +48,165 @@ A modalidade de rede configurada foi a Host-only (Rede exclusiva de hospedeiro),
 | **DVWA** | Aplicação web desenvolvida com vulnerabilidades intencionais para fins educacionais. | Estudar as vulnerabilidades dos mecanismos de autenticação em aplicações web. |
 | **Enum4linux** | Ferramenta de enumeração de informações em ambientes Windows e Samba. | Analisar os riscos relacionados à exposição indevida de informações de usuários e recursos compartilhados. |
 
+## 🔍 Estudos de caso
 
-### 1. Autenticação FTP
+Os estudos foram realizados em ambiente virtualizado e controlado. As atividades tiveram como finalidade compreender as vulnerabilidades relacionadas aos mecanismos de autenticação e analisar os riscos associados à utilização de credenciais fracas.
 
-### 2. Autenticação Web — DVWA
+> [!NOTE]
+> Todas as atividades foram realizadas exclusivamente para fins educacionais, em ambiente próprio e autorizado.
 
-### 3. Autenticação SMB e Password Spraying
+---
 
-## 🛡️ Medidas de prevenção
+### 1. Reconhecimento do ambiente
 
-## 📊 Resultados e evidências
+Inicialmente, foi realizada uma análise do ambiente utilizando a ferramenta Nmap, com o objetivo de identificar os serviços disponíveis e compreender a infraestrutura do laboratório.
+
+![Reconhecimento do ambiente](images/reconhecimento.png)
+
+*Figura 01 — Identificação dos serviços disponíveis no ambiente virtualizado.*
+
+A análise permitiu identificar serviços relacionados à transferência de arquivos, comunicação remota, aplicações web e compartilhamento de recursos em rede.
+
+---
+
+### 2. Autenticação FTP
+
+O FTP é um protocolo de comunicação utilizado para transferência de arquivos entre computadores conectados a uma rede.
+
+O objetivo deste cenário foi compreender os riscos associados à utilização de credenciais fracas e senhas padrão em serviços de transferência de arquivos.
+
+#### 2.1 Auditoria de autenticação
+
+Durante a atividade, foi utilizada a ferramenta Medusa para avaliar a segurança dos mecanismos de autenticação do serviço FTP.
+
+Também foram abordados os conceitos de wordlists e os riscos relacionados à utilização de credenciais previsíveis.
+
+![Auditoria de autenticação FTP](images/ftp-01.png)
+
+*Figura 02 — Resultado da auditoria de autenticação no serviço FTP.*
+
+A ferramenta apresentou uma indicação de credencial válida, evidenciando uma possível fragilidade na segurança do serviço analisado.
+
+#### 2.2 Validação do resultado
+
+Posteriormente, foi realizada a validação do resultado apresentado pela ferramenta no ambiente controlado.
+
+![Validação da autenticação FTP](images/ftp-02.png)
+
+*Figura 03 — Confirmação de autenticação no serviço FTP.*
+
+A mensagem `230 Login successful` confirmou que a autenticação foi realizada com sucesso.
+
+#### 2.3 Análise dos resultados
+
+O exercício demonstrou como a utilização de credenciais previsíveis pode comprometer a segurança de um servidor FTP.
+
+Entre os possíveis impactos, destacam-se:
+
+- Acesso não autorizado ao servidor.
+- Exposição de informações confidenciais.
+- Alteração ou exclusão indevida de arquivos.
+- Comprometimento da integridade e da confidencialidade dos dados.
+
+> [!WARNING]
+> A utilização de credenciais fracas ou padrão representa um risco à segurança dos sistemas e das informações armazenadas.
+
+---
+
+### 3. Autenticação Web — DVWA
+
+O DVWA é uma aplicação web desenvolvida com vulnerabilidades intencionais para o aprendizado de segurança da informação.
+
+O objetivo deste cenário foi compreender o funcionamento dos mecanismos de autenticação em aplicações web e interpretar os resultados apresentados pelas ferramentas de auditoria.
+
+#### 3.1 Dificuldades encontradas — HTTP 302
+
+Durante os testes, foram identificadas dificuldades na interpretação das respostas HTTP retornadas pela aplicação.
+
+![Resposta HTTP 302](images/dvwa-02.png)
+
+*Figura 04 — Ocorrência de respostas HTTP 302 durante a auditoria.*
+
+O código HTTP 302 representa um redirecionamento temporário. Sua ocorrência, isoladamente, não permite determinar se uma autenticação foi realizada com sucesso.
+
+#### 3.2 Identificação de possíveis falsos positivos
+
+Durante outra execução, foram apresentados avisos de métodos inválidos, acompanhados de múltiplas indicações de sucesso.
+
+![Resultados inconsistentes](images/dvwa-01.png)
+
+*Figura 05 — Avisos de métodos inválidos e resultados inconsistentes.*
+
+As inconsistências observadas comprometeram a confiabilidade dos resultados apresentados pela ferramenta.
+
+> [!IMPORTANT]
+> Um falso positivo ocorre quando uma ferramenta indica uma condição como verdadeira, embora ela não tenha sido efetivamente confirmada.
+
+#### 3.3 Resultado posterior da auditoria
+
+Em uma avaliação posterior, realizada no módulo de exercícios de autenticação do DVWA, a ferramenta apresentou uma indicação individual de sucesso.
+
+![Resultado da auditoria Web](images/dvwa-03.png)
+
+*Figura 06 — Resultado posterior da auditoria de autenticação Web.*
+
+O resultado foi uma credencial válida, permitindo o acesso ao formulário. 
+
+#### 3.4 Análise dos resultados
+
+As dificuldades encontradas durante a atividade contribuíram para o desenvolvimento dos seguintes conhecimentos:
+
+- Interpretação de respostas HTTP.
+- Identificação de possíveis falsos positivos.
+- Análise crítica de resultados automatizados.
+- Compreensão dos mecanismos de autenticação Web.
+- Importância da validação das evidências.
+
+---
+
+### 4. Autenticação SMB e Password Spraying
+
+O SMB (Server Message Block) é um protocolo de comunicação utilizado para compartilhamento de arquivos, impressoras e outros recursos em rede.
+
+O objetivo deste cenário foi compreender os riscos relacionados à exposição de informações de usuários e à utilização de credenciais previsíveis em ambientes corporativos.
+
+#### 4.1 Enumeração de informações
+
+Durante a atividade, foi utilizada a ferramenta Enum4linux para analisar as informações disponibilizadas pelo ambiente de compartilhamento de recursos.
+
+![Enumeração de informações SMB](images/smb-01.png)
+
+*Figura 07 — Informações disponibilizadas pelo ambiente SMB.*
+
+A análise permitiu observar informações relacionadas aos seguintes elementos:
+
+- Identificação da máquina virtual.
+- Grupo de trabalho.
+- Serviços de rede anunciados pelo sistema.
+- Informações relacionadas ao NetBIOS.
+
+#### 4.2 Password Spraying
+
+O Password Spraying é uma técnica de ataque à autenticação caracterizada pela utilização de uma mesma senha, ou de um conjunto reduzido de senhas, em diferentes contas de usuários.
+
+O estudo dessa técnica permitiu compreender os riscos associados à utilização de senhas comuns em ambientes com múltiplos usuários.
+
+#### 4.3 Análise dos resultados
+
+A atividade demonstrou a importância de restringir a exposição desnecessária de informações sobre a infraestrutura de rede.
+
+A evidência apresentada registra informações do ambiente SMB. A identificação de usuários válidos e o sucesso de autenticações não foram comprovados pela captura disponível.
+
+Entre os possíveis riscos associados a esse cenário, destacam-se:
+
+- Exposição de informações internas.
+- Comprometimento de contas de usuários.
+- Acesso indevido a recursos compartilhados.
+- Exposição de documentos corporativos.
+
+> [!WARNING]
+> O gerenciamento inadequado de permissões e credenciais pode comprometer a segurança dos recursos compartilhados em rede.
+
+---
 
 ## 📝 Conclusão
