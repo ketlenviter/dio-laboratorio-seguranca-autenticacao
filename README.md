@@ -1,21 +1,14 @@
 # 🔐 Laboratório de Cibersegurança — Força Bruta e Autenticação
 
 ## 📌 Introdução
-A segurança da informação é fundamental para proteger dados e evitar acessos não autorizados. Entre as principais ameaças relacionadas aos mecanismos de autenticação, destacam-se os ataques de força bruta e outras técnicas de comprometimento de credenciais, que exploram vulnerabilidades como a utilização de senhas fracas, previsíveis ou reutilizadas.
+Entre as principais ameaças relacionadas aos mecanismos de autenticação, destacam-se os ataques de força bruta e outras técnicas de comprometimento de credenciais, que exploram vulnerabilidades como a utilização de senhas fracas, previsíveis ou reutilizadas.
 
 O estudo dessas técnicas em ambientes controlados é fundamental para compreender os riscos associados aos mecanismos de autenticação, identificar vulnerabilidades e desenvolver medidas de prevenção que contribuam para a proteção dos sistemas e das informações.
 
 ## 🎯 Objetivos
 ### Objetivo geral
-O presente projeto tem como finalidade analisar e documentar vulnerabilidades relacionadas aos mecanismos de autenticação e às técnicas de força bruta. Com o auxílio de ferramentas como Medusa e Nmap, foram realizadas simulações em ambiente controlado, a fim de desenvolver conhecimentos tanto em segurança ofensiva quanto defensiva.
+O projeto tem como finalidade analisar e documentar vulnerabilidades relacionadas aos mecanismos de autenticação e às técnicas de força bruta. Foram realizadas simulações em ambiente controlado, a fim de desenvolver conhecimentos tanto em segurança ofensiva quanto defensiva.
 
-### Objetivos específicos
-- Compreender as ferramentas, os processos e as técnicas relacionados aos ataques de força bruta.
-- Identificar os riscos associados à utilização de senhas fracas, previsíveis e reutilizadas.
-- Analisar os mecanismos de autenticação dos serviços FTP, SMB e de aplicações web.
-- Compreender os impactos das vulnerabilidades de autenticação na segurança dos sistemas.
-- Propor medidas de prevenção e mitigação dos riscos identificados.
-- Documentar os procedimentos, resultados e conhecimentos adquiridos durante o projeto.
 
 ## 💻 Ambiente de laboratório
 
@@ -45,10 +38,16 @@ A modalidade de rede configurada foi a Host-only (Rede exclusiva de hospedeiro),
 
 ## 🛠️ Ferramentas utilizadas
 
-## 📚 Fundamentação teórica
+| Ferramenta | Descrição | Finalidade no projeto |
+|------------|-----------|-----------------------|
+| **VirtualBox** | Software de virtualização de sistemas operacionais. | Criar e gerenciar as máquinas virtuais do laboratório. |
+| **Kali Linux** | Distribuição Linux especializada em segurança cibernética e testes de segurança. | Executar ferramentas de auditoria e estudar vulnerabilidades em ambiente controlado. |
+| **Metasploitable 2** | Sistema operacional desenvolvido com vulnerabilidades intencionais para fins educacionais. | Disponibilizar um ambiente vulnerável para a realização dos testes de segurança. |
+| **Nmap** | Ferramenta de descoberta de dispositivos e mapeamento de redes. | Analisar a disponibilidade dos dispositivos e os serviços expostos no laboratório. |
+| **Medusa** | Ferramenta de auditoria de autenticação em serviços de rede. | Estudar os riscos associados à utilização de credenciais fracas e mecanismos de autenticação inadequados. |
+| **DVWA** | Aplicação web desenvolvida com vulnerabilidades intencionais para fins educacionais. | Estudar as vulnerabilidades dos mecanismos de autenticação em aplicações web. |
+| **Enum4linux** | Ferramenta de enumeração de informações em ambientes Windows e Samba. | Analisar os riscos relacionados à exposição indevida de informações de usuários e recursos compartilhados. |
 
-
-## 🔍 Estudos de caso
 
 ### 1. Autenticação FTP
 
